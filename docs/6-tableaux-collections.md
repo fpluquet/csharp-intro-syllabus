@@ -646,10 +646,11 @@ Pour éviter les exceptions, utilisez `FirstOrDefault()`, `LastOrDefault()` et `
 ```csharp
 List<int> nombres = new List<int> { 1, 2, 3, 4, 5 };
 
-// Versions sécurisées - retournent null/default si rien trouvé
-int? premierGrand = nombres.FirstOrDefault(n => n > 10);      // null
-int? dernierGrand = nombres.LastOrDefault(n => n > 10);       // null
-int? singleGrand = nombres.SingleOrDefault(n => n > 10);      // null
+// Versions sécurisées - retournent la valeur par défaut du type si rien trouvé
+// (0 pour int, false pour bool, null pour string...)
+int premierGrand = nombres.FirstOrDefault(n => n > 10);      // 0
+int dernierGrand = nombres.LastOrDefault(n => n > 10);       // 0
+int singleGrand = nombres.SingleOrDefault(n => n > 10);      // 0
 
 // Avec une valeur par défaut spécifiée
 int premierGrandDef = nombres.FirstOrDefault(n => n > 10, -1);      // -1
@@ -666,7 +667,7 @@ List<int> nombres = new List<int> { 2, 4, 6 };
 int resultat = nombres.SingleOrDefault(n => n % 2 == 0);  // Il y en a 3 !
 ```
 
-`SingleOrDefault()` retourne seulement null si :
+`SingleOrDefault()` retourne la valeur par défaut du type (`0` pour `int`, `null` pour `string`...) seulement si :
 - La liste est vide OU
 - Aucun élément ne satisfait la condition
 
@@ -717,9 +718,11 @@ else
 | `First()` | 1er élément | Exception | 1er trouvé ✓ | 1er qui satisfait |
 | `Last()` | Dernier élément | Exception | Dernier trouvé ✓ | Dernier qui satisfait |
 | `Single()` | Unique élément | Exception | Exception si 2+ | ✓ MAIS exception si 2+ |
-| `FirstOrDefault()` | 1er ou null | null | 1er trouvé ✓ | 1er qui satisfait ou null |
-| `LastOrDefault()` | Dernier ou null | null | Dernier trouvé ✓ | Dernier qui satisfait ou null |
-| `SingleOrDefault()` | Unique ou null | null | Exception si 2+ | ✓ MAIS exception si 2+ |
+| `FirstOrDefault()` | 1er ou valeur par défaut* | Valeur par défaut* | 1er trouvé ✓ | 1er qui satisfait ou valeur par défaut* |
+| `LastOrDefault()` | Dernier ou valeur par défaut* | Valeur par défaut* | Dernier trouvé ✓ | Dernier qui satisfait ou valeur par défaut* |
+| `SingleOrDefault()` | Unique ou valeur par défaut* | Valeur par défaut* | Exception si 2+ | ✓ MAIS exception si 2+ |
+
+\* La valeur par défaut dépend du type des éléments : `0` pour `int`, `false` pour `bool`, `null` pour `string`...
 
 #### 5. Count() et Sum() - Statistiques
 
